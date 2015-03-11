@@ -3,6 +3,7 @@
 * [Create a submission](#create-a-submission)
 * [Edit a submission](#edit-a-submission)
 * [Delete a submission](#delete-a-submission)
+* [List of challenge winners](#list-of-challenge-winners)
 
 <a name="list-challenges"></a>
 ## List challenges
@@ -113,4 +114,30 @@ DELETE /v1/challenges/:challenge_id/submissions/:submission_id
 
 ```
 Status: 204 No Content
+```
+
+<a name="list-of-challenge-winners"></a>
+## List of challenge winners
+
+```
+GET /v1/challenges/:challenge_id/winners
+```
+
+## Response
+
+```
+[
+	{
+		"submission_id": 2,
+		"reviewer_comments": [
+			{
+				"name": "Reviewer Name",
+				"comment": "",
+				...
+			},
+			...
+		]
+	},
+	...
+]
 ```
