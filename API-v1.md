@@ -1,4 +1,5 @@
 * [List challenges](#list-challenges)
+* [Get current challenge](#get-current-challenge)
 * [Get a single challenge](#get-a-single-challenge)
 * [Create a submission](#create-a-submission)
 * [Edit a submission](#edit-a-submission)
@@ -32,6 +33,25 @@ GET /v1/challenges
 	},
 	...
 ]
+```
+
+<a name="get-current-challenge"></a>
+## Get current challenge
+
+This returns the latest open challenge.
+
+```
+GET /v1/challenges/current
+```
+
+### Response
+```
+{
+	"id": 1,
+	"url": "https://example.com/challenges/1",
+	"status": "open",
+	...
+}
 ```
 
 <a name="get-a-single-challenge"></a>
