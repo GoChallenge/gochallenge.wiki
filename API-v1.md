@@ -1,10 +1,28 @@
-* [List challenges](#list-challenges)
-* [Get current challenge](#get-current-challenge)
-* [Get a single challenge](#get-a-single-challenge)
-* [Create a submission](#create-a-submission)
-* [~~Edit a submission~~](#edit-a-submission) *TBD*
-* [~~Delete a submission~~](#delete-a-submission) *TBD*
-* [List of challenge winners](#list-of-challenge-winners)
+* [Authentication](#authentication)
+* [Endpoints](#endpoints)
+  * [List challenges](#list-challenges)
+  * [Get current challenge](#get-current-challenge)
+  * [Get a single challenge](#get-a-single-challenge)
+  * [Create a submission](#create-a-submission)
+  * [~~Edit a submission~~](#edit-a-submission) *TBD*
+  * [~~Delete a submission~~](#delete-a-submission) *TBD*
+  * [List of challenge winners](#list-of-challenge-winners)
+
+
+<a name="authentication"></a>
+# Authentication
+
+Currently we only support one way to authenticate through API v1.
+
+**API Key (sent in a header)**
+```
+$ curl -H "Auth-ApiKey: API_KEY" https://api.github.com
+```
+
+Requests that require authentication will return 403 Forbidden if invalid `API_KEY` is given.
+
+<a name="endpoints"></a>
+# Endpoints
 
 <a name="list-challenges"></a>
 ## List challenges
@@ -75,6 +93,8 @@ GET /v1/challenges/:challenge_id
 <a name="create-a-submission"></a>
 ## Create a submission
 
+This endpoint requires authentication.
+
 ```
 POST /v1/challenges/:challenge_id/submissions
 ```
@@ -119,12 +139,16 @@ The keys in files object are the string filename, and the value is another objec
 <a name="edit-a-submission"></a>
 ## Edit a submission
 
+This endpoint requires authentication.
+
 ```
 PATCH /v1/challenges/:challenge_id/submissions/:submission_id
 ```
 
 <a name="delete-a-submission"></a>
 ## Delete a submission
+
+This endpoint requires authentication.
 
 ```
 DELETE /v1/challenges/:challenge_id/submissions/:submission_id
