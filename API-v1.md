@@ -2,8 +2,8 @@
 * [Get current challenge](#get-current-challenge)
 * [Get a single challenge](#get-a-single-challenge)
 * [Create a submission](#create-a-submission)
-* [Edit a submission](#edit-a-submission)
-* [Delete a submission](#delete-a-submission)
+* [~~Edit a submission~~](#edit-a-submission) *TBD*
+* [~~Delete a submission~~](#delete-a-submission) *TBD*
 * [List of challenge winners](#list-of-challenge-winners)
 
 <a name="list-challenges"></a>
