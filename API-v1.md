@@ -53,6 +53,10 @@ GET /v1/challenges
 ]
 ```
 
+If user has limited access level, the list must contain only challenges visible to the user - e.g. participants should not be able to see future challenges until they're live.
+
+See below for detailed description of challenge structure.
+
 <a name="get-current-challenge"></a>
 ## Get current challenge
 
@@ -78,7 +82,7 @@ where values are
 | Name | Type | Description |
 | -------- | ------- | --------------- |
 | url | string | public web page of the challenge |
-| status | string | current status of the challenge - open or closed |
+| status | string | current status of the challenge - `unreleased`, `open` or `closed` |
 | import | string | url where the setup code is available (can be fed into `go get` tool) |
 
 
@@ -95,6 +99,8 @@ _same as for the current challenge about_
 
 <a name="create-a-submission"></a>
 ## Create a submission
+
+*EARLY DRAFT*
 
 This endpoint requires authentication.
 
