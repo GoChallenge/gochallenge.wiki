@@ -16,7 +16,7 @@ Currently we only support one way to authenticate through API v1.
 
 **API Key (sent in a header)**
 ```
-$ curl -H "Auth-ApiKey: API_KEY" https://api.github.com
+$ curl -H "Auth-ApiKey: API_KEY" https://golang-challenge.com/
 ```
 
 Requests that require authentication will return 403 Forbidden if invalid `API_KEY` is given.
@@ -45,7 +45,7 @@ GET /v1/challenges
 [
 	{
 		"id": 1,
-		"url": "https://example.com/challenges/1",
+		"url": "https://golang-challenge.com/challenges/1",
 		"status": "open",
 		...
 	},
@@ -66,9 +66,9 @@ GET /v1/challenges/current
 ```
 {
 	"id": 1,
-	"url": "https://example.com/challenges/1",
+	"url": "https://golang-challenge.com/challenges/1",
 	"status": "open",
-	"import": "https://git.example.com/challenge1",
+	"import": "https://git.golang-challenge.com/challenge1",
 	...
 }
 ```
@@ -125,7 +125,7 @@ The keys in files object are the string filename, and the value is another objec
 ```
 {
 	"id": 3,
-	"url": "https://example.com/challenges/1/submissions/3/",
+	"url": "https://golang-challenge.com/challenges/1/submissions/3/",
 	"files": {
 		"drum.go": {
 			"content": "",
