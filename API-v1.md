@@ -1,4 +1,4 @@
-* [Authentication](#authentication)
+https://github.com/GoChallenge/gochallenge/wiki/API-v1#authentication* [Authentication](#authentication)
 * [Endpoints](#endpoints)
   * [List challenges](#list-challenges)
   * [Get current challenge](#get-current-challenge)
@@ -112,17 +112,17 @@ POST /v1/challenges/:challenge_id/submissions
 
 | Name | Type | Description |
 | -------- | ------ | ---------------- |
-| files    | object | **Required**. Files for submission. |
+| data    | string | base64-encoded submission data |
+| hash    | string | MD5 hash of submission data, to verify data integrity |
+| type    | string | participation type - `normal`, `bonus`, `fun`, `anonymous` |
 
-The keys in files object are the string filename, and the value is another object with a key of content, and a value of the file contents. For example:
+Example:
 
 ```
-{
-	"files": {
-		"drum.go": {
-			"content": "",
-		}
-	}
+{	
+	"hash": "<md5 hash of the data>",
+	"type": "normal",
+	"data": "<base64-encoded submission data>",
 }
 ```
 
@@ -130,20 +130,13 @@ The keys in files object are the string filename, and the value is another objec
 
 ```
 {
-	"id": 3,
-	"url": "https://golang-challenge.com/challenges/1/submissions/3/",
-	"files": {
-		"drum.go": {
-			"content": "",
-		}
-	},
-	"user": {
-		...
-	},
+	"id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+	"url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
 	"created": "2010-04-14T02:15:15Z",
-	"modified": "2010-04-14T02:15:15Z"
 }
 ```
+
+**Clients should not make any assumptions of ID being included in the URL verbatim**
 
 <a name="edit-a-submission"></a>
 ## Edit a submission
