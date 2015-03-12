@@ -68,9 +68,19 @@ GET /v1/challenges/current
 	"id": 1,
 	"url": "https://example.com/challenges/1",
 	"status": "open",
+	"import": "https://git.example.com/challenge1",
 	...
 }
 ```
+
+where values are
+
+| Name | Type | Description |
+| -------- | ------- | --------------- |
+| url | string | public web page of the challenge |
+| status | string | current status of the challenge - open or closed |
+| import | string | url where the setup code is available (can be fed into `go get` tool) |
+
 
 <a name="get-a-single-challenge"></a>
 ## Get a single challenge
