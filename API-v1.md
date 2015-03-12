@@ -91,14 +91,7 @@ GET /v1/challenges/:challenge_id
 
 ### Response
 
-```
-{
-	"id": 1,
-	"url": "https://example.com/challenges/1",
-	"status": "open",
-	...
-}
-```
+_same as for the current challenge about_
 
 <a name="create-a-submission"></a>
 ## Create a submission
