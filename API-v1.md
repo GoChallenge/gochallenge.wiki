@@ -3,6 +3,7 @@
   * [List challenges](#list-challenges)
   * [Get current challenge](#get-current-challenge)
   * [Get a single challenge](#get-a-single-challenge)
+  * [List submissions on a challenge](#list-submissions-on-a-challenge)
   * [Create a submission](#create-a-submission)
   * [~~Edit a submission~~](#edit-a-submission) *TBD*
   * [~~Delete a submission~~](#delete-a-submission) *TBD*
@@ -96,6 +97,26 @@ GET /v1/challenges/:challenge_id
 ### Response
 
 _same as for the current challenge about_
+
+<a name="list-submissions-on-a-challenge"></a>
+## List submissions on a challenge
+
+```
+GET /v1/challenges/:challenge_id/submissions
+```
+
+### Response
+
+```
+[
+	{	
+		"hash": "<md5 hash of the data>",
+		"type": "normal",
+		"data": "<base64-encoded submission data>"
+	},
+	...
+]
+```
 
 <a name="create-a-submission"></a>
 ## Create a submission
