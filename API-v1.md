@@ -1,4 +1,4 @@
-https://github.com/GoChallenge/gochallenge/wiki/API-v1#authentication* [Authentication](#authentication)
+* [Authentication](#authentication)
 * [Endpoints](#endpoints)
   * [List challenges](#list-challenges)
   * [Get current challenge](#get-current-challenge)
