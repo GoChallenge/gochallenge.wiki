@@ -109,10 +109,11 @@ GET /v1/challenges/:challenge_id/submissions
 
 ```
 [
-	{	
-		"hash": "<md5 hash of the data>",
-		"type": "normal",
-		"data": "<base64-encoded submission data>"
+	{
+		"id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+		"url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
+		"created": "2010-04-14T02:15:15Z",
+		...
 	},
 	...
 ]
@@ -140,7 +141,7 @@ POST /v1/challenges/:challenge_id/submissions
 Example:
 
 ```
-{	
+{
 	"hash": "<md5 hash of the data>",
 	"type": "normal",
 	"data": "<base64-encoded submission data>",
