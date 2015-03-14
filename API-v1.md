@@ -110,7 +110,7 @@ See below for detailed description of challenge structure.
 This endpoint requires authentication.
 
 ```
-POST /v1/challenges/:challenge_id/submission/
+POST /v1/challenges/:challenge_id/submission
 ```
 
 ````
@@ -131,7 +131,7 @@ Content-Type: application/json; charset=UTF-8
 --foo_bar_baz
 Content-Type: application/octet-stream
 
-tar.gz data
+<tar.gz data>
 --foo_bar_baz--
 ```
 
@@ -139,13 +139,12 @@ tar.gz data
 ```
 {
      "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-   	 "url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
+     "url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
      "type": "normal",
      "challenge_id": 1,
      "created": "2010-04-14T02:15:15Z",
 }
 ```
-
 **Clients should not make any assumptions of ID being included in the URL verbatim**
 
 <a name="list-submissions-on-a-challenge"></a>
