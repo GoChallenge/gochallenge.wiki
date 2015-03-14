@@ -1,10 +1,10 @@
 * [Authentication](#authentication)
 * [Endpoints](#endpoints)
-  * [List challenges](#list-challenges)
   * [Get current challenge](#get-current-challenge)
   * [Get a single challenge](#get-a-single-challenge)
-  * [List submissions on a challenge](#list-submissions-on-a-challenge)
+  * [List challenges](#list-challenges)
   * [Create a submission](#create-a-submission)
+  * [List submissions on a challenge](#list-submissions-on-a-challenge)
   * [~~Edit a submission~~](#edit-a-submission) *TBD*
   * [~~Delete a submission~~](#delete-a-submission) *TBD*
   * [List of challenge winners](#list-of-challenge-winners)
@@ -25,10 +25,56 @@ Requests that require authentication will return 401 Unauthorized if invalid `AP
 <a name="endpoints"></a>
 # Endpoints
 
+<a name="get-current-challenge"></a>
+## Get current challenge
+
+This returns the latest open challenge.
+
+```
+GET /v1/challenges/current
+```
+
+### Response
+```
+{
+	"id": 1,
+	"url": "https://golang-challenge.com/challenges/1",
+	"status": "open",
+	"import": "https://git.golang-challenge.com/code/challenge-001",
+	"author":{"name":"Jane Doe"},
+	"name":"The Go Challenge 1",
+	"start":"2015-03-01T00:00:00Z",
+	"end":"2015-03-14T00:00:00Z"
+}
+```
+
+where values are
+
+| Name | Type | Description |
+| -------- | ------- | --------------- |
+| url | string | public web page of the challenge |
+| status | string | current status of the challenge - `unreleased`, `open` or `closed` |
+| import | string | url where the setup code is available (can be fed into `go get` tool) |
+| author | object | author's details |
+| name | string | full name of the challenge |
+| start | time | start time |
+| end | time | end time |
+
+<a name="get-a-single-challenge"></a>
+## Get a single challenge
+
+```
+GET /v1/challenges/:challenge_id
+```
+
+### Response
+
+_same as for the current challenge above_
+
 <a name="list-challenges"></a>
 ## List challenges
 
-List all challenges.
+List all challenges. This endpoint MAY use authentication data. If no authentication data is provided, only publicly available challenges are returned. Otherwise, the list may include challenges which are not currently public, if authenticated user has a higher level of access.
 
 ```
 GET /v1/challenges
@@ -57,73 +103,6 @@ GET /v1/challenges
 If user has limited access level, the list must contain only challenges visible to the user - e.g. participants should not be able to see future challenges until they're live.
 
 See below for detailed description of challenge structure.
-
-<a name="get-current-challenge"></a>
-## Get current challenge
-
-This returns the latest open challenge.
-
-```
-GET /v1/challenges/current
-```
-
-### Response
-```
-{
-	"id": 1,
-	"url": "https://golang-challenge.com/challenges/1",
-	"status": "open",
-	"import": "https://git.golang-challenge.com/code/challenge-001",
-        "author":{"name":"Jane Doe"},
-        "name":"The Go Challenge 1",
-        "start":"2015-03-01T00:00:00Z",
-        "end":"2015-03-14T00:00:00Z"
-}
-```
-
-where values are
-
-| Name | Type | Description |
-| -------- | ------- | --------------- |
-| url | string | public web page of the challenge |
-| status | string | current status of the challenge - `unreleased`, `open` or `closed` |
-| import | string | url where the setup code is available (can be fed into `go get` tool) |
-| author | object | author's details |
-| name | string | full name of the challenge |
-| start | time | start time |
-| end | time | end time |
-
-<a name="get-a-single-challenge"></a>
-## Get a single challenge
-
-```
-GET /v1/challenges/:challenge_id
-```
-
-### Response
-
-_same as for the current challenge about_
-
-<a name="list-submissions-on-a-challenge"></a>
-## List submissions on a challenge
-
-```
-GET /v1/challenges/:challenge_id/submissions
-```
-
-### Response
-
-```
-[
-	{
-		"id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-		"url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
-		"created": "2010-04-14T02:15:15Z",
-		...
-	},
-	...
-]
-```
 
 <a name="create-a-submission"></a>
 ## Create a submission
@@ -165,6 +144,27 @@ Example:
 ```
 
 **Clients should not make any assumptions of ID being included in the URL verbatim**
+
+<a name="list-submissions-on-a-challenge"></a>
+## List submissions on a challenge
+
+```
+GET /v1/challenges/:challenge_id/submissions
+```
+
+### Response
+
+```
+[
+	{
+		"id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+		"url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
+		"created": "2010-04-14T02:15:15Z",
+		...
+	},
+	...
+]
+```
 
 <a name="edit-a-submission"></a>
 ## Edit a submission
