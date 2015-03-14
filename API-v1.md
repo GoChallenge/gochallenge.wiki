@@ -125,13 +125,12 @@ Content-Type: application/json; charset=UTF-8
 
 {
     "type": "normal",
-    "checksum": "<md5 checksum of binary data>"
 }
 
 --foo_bar_baz
 Content-Type: application/octet-stream
 
-<tar.gz data>
+<zip data>
 --foo_bar_baz--
 ```
 
