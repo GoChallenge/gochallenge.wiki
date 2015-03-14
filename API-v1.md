@@ -107,39 +107,42 @@ See below for detailed description of challenge structure.
 <a name="create-a-submission"></a>
 ## Create a submission
 
-*EARLY DRAFT*
-
 This endpoint requires authentication.
 
 ```
-POST /v1/challenges/:challenge_id/submissions
+POST /v1/challenges/:challenge_id/submission/
+```
+
+````
+Content-type: multipart/related; boundary=foo_bar_baz
 ```
 
 ### Input
-
-| Name | Type | Description |
-| -------- | ------ | ---------------- |
-| data    | string | base64-encoded submission data |
-| hash    | string | MD5 hash of submission data, to verify data integrity |
-| type    | string | participation type - `normal`, `bonus`, `fun`, `anonymous` |
-
-Example:
-
+Say, `--foo_bar_baz` being the boundary
 ```
+--foo_bar_baz
+Content-Type: application/json; charset=UTF-8
+
 {
-	"hash": "<md5 hash of the data>",
-	"type": "normal",
-	"data": "<base64-encoded submission data>",
+    "type": "normal",
+    "checksum": "<md5 checksum of binary data>"
 }
+
+--foo_bar_baz
+Content-Type: application/octet-stream
+
+tar.gz data
+--foo_bar_baz--
 ```
 
 ### Response
-
 ```
 {
-	"id": "de305d54-75b4-431b-adb2-eb6b9e546013",
-	"url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
-	"created": "2010-04-14T02:15:15Z",
+     "id": "de305d54-75b4-431b-adb2-eb6b9e546013",
+   	 "url": "https://golang-challenge.com/challenges/1/submissions/de305d54-75b4-431b-adb2-eb6b9e546013/",
+     "type": "normal",
+     "challenge_id": 1,
+     "created": "2010-04-14T02:15:15Z",
 }
 ```
 
@@ -164,15 +167,6 @@ GET /v1/challenges/:challenge_id/submissions
 	},
 	...
 ]
-```
-
-<a name="edit-a-submission"></a>
-## Edit a submission
-
-This endpoint requires authentication.
-
-```
-PATCH /v1/challenges/:challenge_id/submissions/:submission_id
 ```
 
 <a name="delete-a-submission"></a>
