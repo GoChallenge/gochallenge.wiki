@@ -73,8 +73,11 @@ GET /v1/challenges/current
 	"id": 1,
 	"url": "https://golang-challenge.com/challenges/1",
 	"status": "open",
-	"import": "https://git.golang-challenge.com/challenge1",
-	...
+	"import": "https://git.golang-challenge.com/code/challenge-001",
+        "author":{"name":"Jane Doe"},
+        "name":"The Go Challenge 1",
+        "start":"2015-03-01T00:00:00Z",
+        "end":"2015-03-14T00:00:00Z"
 }
 ```
 
@@ -85,7 +88,10 @@ where values are
 | url | string | public web page of the challenge |
 | status | string | current status of the challenge - `unreleased`, `open` or `closed` |
 | import | string | url where the setup code is available (can be fed into `go get` tool) |
-
+| author | object | author's details |
+| name | string | full name of the challenge |
+| start | time | start time |
+| end | time | end time |
 
 <a name="get-a-single-challenge"></a>
 ## Get a single challenge
