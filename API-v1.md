@@ -20,7 +20,7 @@ Currently we only support one way to authenticate through API v1.
 $ curl -H "Auth-ApiKey: API_KEY" https://golang-challenge.com/
 ```
 
-Requests that require authentication will return 403 Forbidden if invalid `API_KEY` is given.
+Requests that require authentication will return 401 Unauthorized if invalid `API_KEY` is given.
 
 <a name="endpoints"></a>
 # Endpoints
