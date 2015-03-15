@@ -5,6 +5,7 @@
   * [List challenges](#list-challenges)
   * [Create a submission](#create-a-submission)
   * [List submissions on a challenge](#list-submissions-on-a-challenge)
+  * [Download submission code](#download-submission-code)
   * [~~Edit a submission~~](#edit-a-submission) *TBD*
   * [~~Delete a submission~~](#delete-a-submission) *TBD*
   * [List of challenge winners](#list-of-challenge-winners)
@@ -167,13 +168,28 @@ GET /v1/challenges/:challenge_id/submissions
 ]
 ```
 
+<a name="download-submission-code"></a>
+## Download submission code
+
+```
+GET /v1/submissions/:submission_id/download
+```
+
+### Input
+
+None
+
+### Response
+
+Code of the requested submission is being sent back as an attached content (`Content-Type: attachment`).
+
 <a name="delete-a-submission"></a>
 ## Delete a submission
 
 This endpoint requires authentication.
 
 ```
-DELETE /v1/challenges/:challenge_id/submissions/:submission_id
+DELETE /v1/submissions/:submission_id
 ```
 
 ### Response
